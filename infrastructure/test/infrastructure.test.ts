@@ -1,5 +1,5 @@
 import * as cdk from "aws-cdk-lib";
-import { Template } from "aws-cdk-lib/assertions";
+import { Match, Template } from "aws-cdk-lib/assertions";
 import { SalahSlotsInfrastructureStack } from "../lib/SalahSlotsInfrastructure-stack";
 
 describe("SalahSlotsInfrastructureStack", () => {
@@ -63,6 +63,33 @@ describe("SalahSlotsInfrastructureStack", () => {
   it("should create a Lambda function URL with no authentication", () => {
     template.hasResourceProperties("AWS::Lambda::Url", {
       AuthType: "NONE",
+    });
+  });
+
+  it("should use the Lambda function URL hostname as the CloudFront origin", () => {
+    template.hasResourceProperties("AWS::CloudFront::Distribution", {
+      DistributionConfig: {
+        Origins: [
+          Match.objectLike({
+            DomainName: {
+              "Fn::Select": [
+                2,
+                {
+                  "Fn::Split": [
+                    "/",
+                    {
+                      "Fn::GetAtt": [
+                        Match.anyValue(),
+                        "FunctionUrl",
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+          }),
+        ],
+      },
     });
   });
 

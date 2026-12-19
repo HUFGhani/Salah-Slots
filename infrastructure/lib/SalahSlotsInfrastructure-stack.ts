@@ -52,7 +52,7 @@ export class SalahSlotsInfrastructureStack extends cdk.Stack {
 
     const distribution = new cloudfront.Distribution(this, "SalahSlotsDistribution", {
       defaultBehavior: {
-        origin: new origins.HttpOrigin(lambdaUrl.url.replace("https://", "").replace("/","")), // Use Lambda Function URL as origin
+        origin: new origins.FunctionUrlOrigin(lambdaUrl),
         cachePolicy: cachePolicy,
         viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
       },

@@ -3,7 +3,7 @@ import { generateIcs } from "./generateIcs";
 import { getPayloadConfig } from "./getPayloadConfig";
 import { parseSalahTime } from "./parseSalahTime";
 
-const fetchSalahTimeTable = async (
+export const fetchSalahTimeTable = async (
   month: string,
   year: string,
 ): Promise<string> => {

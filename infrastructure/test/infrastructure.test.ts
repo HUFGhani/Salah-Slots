@@ -15,7 +15,7 @@ describe("SalahSlotsInfrastructureStack", () => {
 
   it("should create a Lambda function with the correct properties", () => {
     template.hasResourceProperties("AWS::Lambda::Function", {
-      Runtime: "nodejs22.x",
+      Runtime: "nodejs24.x",
       Handler: "SalahSlotsCalendar.handler",
       Timeout: 30,
     });
@@ -49,11 +49,11 @@ describe("SalahSlotsInfrastructureStack", () => {
     });
   });
 
-  it("should create a custom cache policy with a 28-day TTL", () => {
+  it("should create a custom cache policy with a one-hour TTL", () => {
     template.hasResourceProperties("AWS::CloudFront::CachePolicy", {
       CachePolicyConfig: {
-        DefaultTTL: 2419200, // 28 days in seconds
-        MaxTTL: 2419200,
+        DefaultTTL: 3600,
+        MaxTTL: 3600,
         MinTTL: 0,
         Name: "salah-slots-cache-policy",
       },

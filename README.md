@@ -10,7 +10,7 @@ The Salah Slots Calendar project is a serverless application that generates an i
 *   **Parses HTML:** Extracts relevant prayer time data from the HTML content of the website. See [`parseSalahTime`](src/lambda/SalahSlotsCalendar/parseSalahTime/parseSalahTime.ts)
 *   **Generates iCalendar File:** Creates an `.ics` file containing the prayer times, allowing users to import the schedule into their calendar applications. See [`generateIcs`](src/lambda/SalahSlotsCalendar/generateIcs/index.ts)
 *   **Serverless Architecture:** Deployed as an AWS Lambda function, providing scalability and cost-efficiency.
-*   **Configurable:** Uses SSM parameters to configure the month and year for which to generate the calendar.
+*   **Automatic date selection:** Uses the current month and year in the Europe/London timezone.
 *   **Cached Distribution:** Uses CloudFront to cache the generated `.ics` file for faster access.
 
 ## Technologies Used
@@ -80,7 +80,7 @@ The infrastructure is defined using AWS CDK in the `/infrastructure` directory.
 
 ### Configuration
 
-The application uses AWS SSM Parameter Store to configure the month and year for which to generate the calendar.  You can update these parameters in the AWS console or using the AWS CLI.
+The calendar automatically uses the current month and year in the Europe/London timezone. CloudFront caches the calendar for one hour, so a newly generated calendar picks up the new month without manual AWS configuration.
 
 ## Code Structure
 
@@ -92,7 +92,7 @@ The application uses AWS SSM Parameter Store to configure the month and year for
     *   `/parseSalahTime`: Contains the logic for parsing the HTML content. See [`parseSalahTime`](src/lambda/SalahSlotsCalendar/parseSalahTime/parseSalahTime.ts)
     *   `/generateIcs`: Contains the logic for generating the iCalendar file. See [`generateIcs`](src/lambda/SalahSlotsCalendar/generateIcs/generateIcs.ts)
     *   `/formatTime`: Contains the logic for formatting time. See [`formatTime`](src/lambda/SalahSlotsCalendar/formatTime/formatTime.ts)
-    *   `/getPayloadConfig`: Contains the logic for getting the month and year from SSM. See [`getPayloadConfig`](src/lambda/SalahSlotsCalendar/getPayloadConfig/getPayloadConfig.ts)
+    *   `/getPayloadConfig`: Determines the current month and year in Europe/London. See [`getPayloadConfig`](src/lambda/SalahSlotsCalendar/getPayloadConfig/getPayloadConfig.ts)
 
 ## Testing
 

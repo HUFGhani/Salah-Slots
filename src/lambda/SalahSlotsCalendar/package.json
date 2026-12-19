@@ -4,13 +4,13 @@
   "main": "index.js",
   "scripts": {
     "build": "tsc *.ts",
-    "test": "jest --config ./jest.config.js"
+    "test": "jest --config ./jest.config.js",
+    "test:integration": "RUN_INTEGRATION_TESTS=1 jest --config ./jest.config.js --runInBand SalahSlotsCalendar.integration.test.ts"
   },
   "author": "",
   "license": "ISC",
   "description": "",
   "devDependencies": {
-    "@aws-sdk/client-ssm": "^3.782.0",
     "@types/aws-lambda": "^8.10.147",
     "@types/jest": "^29.5.14",
     "@types/jsdom": "^21.1.7",

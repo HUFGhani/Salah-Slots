@@ -19,20 +19,12 @@ export class SalahSlotsInfrastructureStack extends cdk.Stack {
     });
 
     const lambdaFunc = new lambda.Function(this, "SalahSlots", {
-      runtime: lambda.Runtime.NODEJS_22_X,
+      runtime: new lambda.Runtime("nodejs24.x", lambda.RuntimeFamily.NODEJS),
       handler: "SalahSlotsCalendar.handler",
       code: lambda.Code.fromAsset("../src/lambda/SalahSlotsCalendar"),
       timeout: cdk.Duration.seconds(30),
       role: lambdaExecutionRole,
     });
-
-    const getparametersExecutionPolicy = new iam.PolicyStatement({
-      effect: iam.Effect.ALLOW,
-      actions: ["ssm:GetParameters"],
-      resources: ["*"],
-    });
-
-    lambdaExecutionRole.addToPolicy(getparametersExecutionPolicy);
 
     const version = lambdaFunc.currentVersion;
 
@@ -47,8 +39,8 @@ export class SalahSlotsInfrastructureStack extends cdk.Stack {
 
     const cachePolicy = new cloudfront.CachePolicy(this, "CachePolicy", {
       cachePolicyName: "salah-slots-cache-policy",
-      defaultTtl: cdk.Duration.days(28),
-      maxTtl: cdk.Duration.days(28),
+      defaultTtl: cdk.Duration.hours(1),
+      maxTtl: cdk.Duration.hours(1),
       minTtl: cdk.Duration.seconds(0),
       headerBehavior: cloudfront.CacheHeaderBehavior.none(),
       queryStringBehavior: cloudfront.CacheQueryStringBehavior.none(),

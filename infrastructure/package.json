@@ -1,6 +1,9 @@
 {
   "name": "infrastructure",
   "version": "0.1.0",
+  "engines": {
+    "node": "26.x"
+  },
   "bin": {
     "infrastructure": "bin/infrastructure.js"
   },

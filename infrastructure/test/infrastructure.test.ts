@@ -15,7 +15,7 @@ describe("SalahSlotsInfrastructureStack", () => {
 
   it("should create a Lambda function with the correct properties", () => {
     template.hasResourceProperties("AWS::Lambda::Function", {
-      Runtime: "nodejs24.x",
+      Runtime: "nodejs26.x",
       Handler: "SalahSlotsCalendar.handler",
       Timeout: 30,
     });

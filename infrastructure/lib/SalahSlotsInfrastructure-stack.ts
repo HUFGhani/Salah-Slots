@@ -19,7 +19,7 @@ export class SalahSlotsInfrastructureStack extends cdk.Stack {
     });
 
     const lambdaFunc = new lambda.Function(this, "SalahSlots", {
-      runtime: new lambda.Runtime("nodejs24.x", lambda.RuntimeFamily.NODEJS),
+      runtime: new lambda.Runtime("nodejs26.x", lambda.RuntimeFamily.NODEJS),
       handler: "SalahSlotsCalendar.handler",
       code: lambda.Code.fromAsset("../src/lambda/SalahSlotsCalendar"),
       timeout: cdk.Duration.seconds(30),
